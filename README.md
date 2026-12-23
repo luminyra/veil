@@ -32,10 +32,10 @@ Do not use it as proof that text is anonymous. veil works with patterns and chec
 ## Install
 
 ```sh
-go get github.com/luminyra/veil@main
+go get github.com/luminyra/veil
 ```
 
-There is no tagged version yet, so this installs the current state of the main branch. Requires Go 1.27 or later. veil imports only the standard library.
+Requires Go 1.27 or later. veil imports only the standard library.
 
 ## Getting started
 

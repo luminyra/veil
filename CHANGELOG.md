@@ -6,6 +6,10 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-23
+
+Released as `v0.1.0`.
+
 ### Added
 
 - `MaskEmail`, `MaskPhone`, `MaskResidentID`, `MaskCard`, `MaskToken` and the generic `Mask` shorten a known value for display. A value too short or too odd to mask is hidden completely.
