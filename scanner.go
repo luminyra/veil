@@ -177,16 +177,18 @@ func (h hit) whole() bool { return h.longest == h.end-h.start && h.first == h.by
 
 func (s *Scanner) find(text string) []hit {
 	var hits []hit
-	for i, d := range s.detectors {
-		d.Find(text, func(start, end int) {
-			start, end = min(max(start, 0), len(text)), min(max(end, 0), len(text))
-			if start > end {
-				start, end = end, start
-			}
-			if start < end {
-				hits = append(hits, hit{start, end, i, end - start, i})
-			}
-		})
+	by := 0
+	add := func(start, end int) { // one function for all detectors, as each is an allocation
+		start, end = min(max(start, 0), len(text)), min(max(end, 0), len(text))
+		if start > end {
+			start, end = end, start
+		}
+		if start < end {
+			hits = append(hits, hit{start, end, by, end - start, by})
+		}
+	}
+	for by = range s.detectors {
+		s.detectors[by].Find(text, add)
 	}
 	return join(hits)
 }
