@@ -1,3 +1,5 @@
+<img align="right" src="https://images.luminyra.dev/luminyra/github/veil/logo-v6.webp" alt="A veiled envelope with a red wax seal." width="96" height="96">
+
 # veil
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/luminyra/veil.svg)](https://pkg.go.dev/github.com/luminyra/veil)
@@ -11,6 +13,8 @@ veil hides personal data and secrets in Go programs. A veil covers a face and ca
 - **Detection in free text.** Eleven detectors find email addresses, phone numbers, PRC resident IDs, bank cards, IP addresses, JWTs, HTTP credentials, API keys, private keys, passwords in URLs and `key=value` secrets, with byte offsets. Add your own with a regular expression or a function.
 - **Redacted copies of structured data.** One call copies a map, a struct, raw JSON or any mix of them, hiding values by key, path, struct tag and content. The input is never changed, and what veil does not understand is left out of the copy.
 - **Reversible placeholders.** A session turns `ada@example.com` into `[EMAIL_1]` throughout a conversation and restores it exactly, also from a stream that cuts a placeholder anywhere and inside the JSON of a tool call.
+
+<p align="center"><img src="https://images.luminyra.dev/luminyra/github/veil/cover.webp" alt="A flowing teal veil lifts to reveal a sealed letter." width="640"></p>
 
 ## Contents
 
@@ -64,6 +68,8 @@ Dear ada@example.com, please call +1 415 555 0123 back.
 ```
 
 The full stop after `tulip-42` went into the placeholder: an unquoted secret extends to the next space, because a password may end with any character.
+
+<a href="https://images.luminyra.dev/luminyra/github/veil/demo.webp"><img src="https://images.luminyra.dev/luminyra/github/veil/demo.webp" alt="The model sees [EMAIL_1] and [PHONE_1]. The session restores ada@example.com and +1 415 555 0123 in the streamed reply." width="960"></a>
 
 ## Common tasks
 
