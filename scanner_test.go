@@ -8,6 +8,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 )
 
 // found lists what the detector finds in text as "value", in order.
@@ -508,6 +509,25 @@ func TestLinear(t *testing.T) {
 		session := NewSession(s)
 		if got := session.Restore(session.Protect(text)); got != text {
 			t.Errorf("round trip of repeated %q differs", piece)
+		}
+	}
+}
+
+// TestJWTsLinear bounds the time for text that starts a token again and again
+// without finishing one. It takes milliseconds; a scan that reads on to the
+// end of the text from each start takes half a minute.
+func TestJWTsLinear(t *testing.T) {
+	for _, piece := range []string{"eyJaaaa.a.", "eyJaaaa.abc.", "eyJaaaa..a.", "eyJa.eyJaaaa.b."} {
+		text := strings.Repeat(piece, 1<<20/len(piece))
+		done := make(chan struct{})
+		go func() {
+			defer close(done)
+			JWTs().Find(text, func(start, end int) {})
+		}()
+		select {
+		case <-done:
+		case <-time.After(5 * time.Second):
+			t.Fatalf("still scanning 1 MiB of repeated %q after 5 seconds", piece)
 		}
 	}
 }

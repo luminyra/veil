@@ -92,6 +92,11 @@ func findJWTs(text string, add func(start, end int)) {
 			continue
 		}
 		size := e - second
+		if size > 0 && size < 4 {
+			// No token, so reading its other parts would be repeated work
+			// where many begin.
+			continue
+		}
 		e = skip(text, e+1, isToken)
 		parts := 3
 		for e+1 < len(text) && text[e] == '.' && isToken(text[e+1]) {
@@ -100,7 +105,7 @@ func findJWTs(text string, add func(start, end int)) {
 		}
 		// A directly encrypted token has five parts, of which the second
 		// is empty.
-		if size >= 4 || size == 0 && parts == 5 {
+		if size > 0 || parts == 5 {
 			add(start, e)
 			i = e
 		}
