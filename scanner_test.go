@@ -391,7 +391,10 @@ var references = []struct {
 	secret func(m string) (start, end int)
 }{
 	{"private key", regexp.MustCompile(`-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|$)`), all},
-	{"jwt", regexp.MustCompile(`eyJ[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]*`), all},
+	{"jwt", regexp.MustCompile(`eyJ[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]*`), func(m string) (int, int) {
+		// A dot at the end, before an empty signature, is no secret.
+		return 0, len(strings.TrimRight(m, "."))
+	}},
 	{"bearer", regexp.MustCompile(`(?i)\bbearer\s+[A-Za-z0-9._~+/=-]{8,}`), func(m string) (int, int) {
 		return len(m) - len(strings.TrimLeft(m[6:], " \t\r\n\f")), len(m)
 	}},
@@ -468,6 +471,7 @@ func TestCoversReferences(t *testing.T) {
 func FuzzCovers(f *testing.F) {
 	f.Add(`{"password": "x"} token=y&z postgres://a:b@c.de/ Bearer abcdefghij`)
 	f.Add("x://a:b@c@d.ef sk-abcdefghijklmnopqrst eyJabcd.eyJabcd.x secret:=\"v")
+	f.Add("eyJabcd.abcdd.eycd.eyJabcdd.eyJa.")
 	f.Fuzz(checkCovers)
 }
 
